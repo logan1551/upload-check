@@ -1,0 +1,148 @@
+/* 이 파일이 하는 일: "올리기 전 검수" 화면의 모양(색·글씨·간격)을 정한다. 대표가 고른 시안 라(2026-12-10): 차분한 색, 한 장에 한 가지. */
+/* 색은 아래 변수 몇 개로만 쓴다: 강조는 파랑 하나, 고칠 곳은 흐린 주황, 통과는 초록. 깜빡이거나 튀는 효과는 쓰지 않는다. */
+/* 폰(좁은 화면)이 기본이고, 넓은 화면에서는 가운데 정렬로 폭만 넓어진다. 대표가 고른 밝은 색 하나로만 보인다 (다크 모드에서도 같음). */
+:root {
+  color-scheme: light;
+  --bg: #f5f4f0; --card: #fff; --ink: #26282b; --mute: #74777d; --line: #e3e1da;
+  --accent: #3f6fb5; --warn: #c4603f; --warn-bg: #fbeee8; --warn-line: #efcbbd; --ok: #3f8a5c; --ok-bg: #eaf4ee;
+  --clip1: #9fb6dc; --clip2: #b9c8e4; --audio: #9cc9b5;
+  --mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --r: 12px; --shadow: 0 8px 24px -16px #0003; --on-accent: #fff;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); word-break: keep-all;
+  font: 16px/1.55 system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; }
+main { max-width: 760px; margin: 0 auto; padding: 0 16px 40px; }
+h2 { font-size: 1.25rem; margin: 16px 0 4px; }
+button { font: inherit; cursor: pointer; border-radius: 8px; }
+.ghost { background: none; border: 1px solid var(--line); color: var(--mute); padding: 6px 12px; }
+a { color: var(--accent); }
+
+/* 맨 위 */
+.top { display: flex; justify-content: space-between; align-items: center; padding: 16px 0; }
+.brand { font-weight: 700; letter-spacing: -.02em; font-size: 1.05rem; }
+.brand b { color: var(--accent); }
+.tag { font: 600 .75rem var(--mono); color: var(--mute); }
+
+/* 첫 화면 소개: 한 장씩 가로로 넘긴다 (intro.js). 검사 중·결과가 있을 때는 숨긴다. */
+.intro { position: relative; overflow: hidden; touch-action: pan-y; min-height: calc(100svh - 190px); display: flex; flex-direction: column; }
+body:has(#progress:not([hidden])) .intro, body:has(#result:not([hidden])) .intro { display: none; }
+.strip { display: flex; flex: 1; transition: transform .7s ease; }
+.slide { flex: 0 0 100%; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 24px 8px; }
+.slide h1, .slide h2 { font-size: clamp(1.9rem, 7vw, 3.2rem); line-height: 1.2; letter-spacing: -.035em; margin: 0 0 14px; font-weight: 750; }
+.slide p { color: var(--mute); font-size: clamp(1rem, 3vw, 1.15rem); margin: 0; max-width: 24em; }
+.acc { color: var(--accent); }
+.vis { margin-bottom: 28px; width: min(520px, 100%); }
+.tl { background: var(--card); border: 1px solid var(--line); box-shadow: var(--shadow); border-radius: 14px; padding: 44px 14px 14px; position: relative; }
+.tl .row { display: flex; gap: 3px; height: 28px; margin-bottom: 5px; }
+.tl .row span { border-radius: 5px; }
+.tl .v span:nth-child(odd) { background: var(--clip1); } .tl .v span:nth-child(even) { background: var(--clip2); }
+.tl .a span { background: repeating-linear-gradient(90deg, var(--audio) 0 3px, transparent 3px 5px); height: 20px; }
+.tl .gap { background: var(--warn-bg) !important; outline: 1.5px solid var(--warn); outline-offset: -1.5px; }
+.flag { position: absolute; top: 10px; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; }
+.flag em { font: 700 .85rem var(--mono); font-style: normal; background: var(--warn-bg); color: var(--warn); border: 1px solid var(--warn-line); padding: 2px 9px; border-radius: 6px; }
+.flag i { width: 1.5px; height: 60px; background: var(--warn); opacity: .6; }
+.excard { background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--warn); box-shadow: var(--shadow); border-radius: 10px; padding: 14px 16px; text-align: left; font-size: 1.05rem; }
+.excard b { font-family: var(--mono); color: var(--warn); margin-right: 8px; }
+.excard div { color: var(--mute); margin-top: 6px; }
+.dev { width: 120px; color: var(--accent); }
+.dots { display: flex; gap: 8px; justify-content: center; padding: 8px 0 4px; }
+.dots button { width: 24px; height: 4px; border-radius: 2px; border: 0; background: var(--line); padding: 0; position: relative; overflow: hidden; }
+.dots button i { position: absolute; inset: 0 100% 0 0; background: var(--mute); }
+.dots button.done i { right: 0; }
+.dots button.now i { animation: fill 3.5s linear forwards; }
+.paused .dots button.now i { animation: none; right: 0; }
+@keyframes fill { to { right: 0; } }
+.nav { position: absolute; top: 45%; transform: translateY(-50%); width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: var(--card); color: var(--mute); font-size: 1.2rem; }
+.prev { left: 0; } .next { right: 0; }
+@media (max-width: 600px) { .nav { display: none; } }
+@media (prefers-reduced-motion: reduce) { .strip { transition: none; } .dots button.now i { animation: none; right: 0; } }
+
+/* 영상 넣기: 첫 화면에서는 아래에 붙은 큰 버튼, 결과가 나오면 작은 "다른 영상 검사하기" */
+.drop { display: flex; flex-direction: column; align-items: center; gap: 2px; text-align: center; cursor: pointer;
+  position: sticky; bottom: 12px; z-index: 3; margin: 8px 0 0; padding: 16px; border-radius: 14px;
+  background: var(--accent); color: var(--on-accent); box-shadow: 0 10px 24px -12px #3f6fb588; }
+.drop:not(.small-mode) { width: min(560px, 100%); margin-left: auto; margin-right: auto; }
+.drop.over { outline: 3px dashed var(--accent); outline-offset: 4px; }
+.drop input { display: none; }
+.drop .big { font-weight: 700; font-size: 1.1rem; }
+.drop .small { font-size: .82rem; opacity: .85; }
+.drop .touch, .drop .again { display: none; }
+@media (pointer: coarse) { .drop .pc { display: none; } .drop .touch { display: inline; } }
+.drop.small-mode { position: static; flex-direction: row; justify-content: center; padding: 10px 14px; margin: 0 0 14px;
+  background: var(--card); color: var(--accent); border: 1px solid var(--line); box-shadow: none; }
+.drop.small-mode .big, .drop.small-mode .small { display: none; }
+.drop.small-mode .again { display: inline; font-weight: 600; }
+
+/* 검사 중 */
+#progress { margin-top: 24px; background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 18px; }
+.bar { height: 8px; background: var(--line); border-radius: 99px; overflow: hidden; }
+#barfill { height: 100%; width: 0; background: var(--accent); transition: width .2s; }
+#ptext { color: var(--mute); margin: 8px 0; }
+
+/* 결과 */
+#summary { font-size: 1.4rem; letter-spacing: -.02em; margin: 4px 0 4px; }
+#summary.bad { color: var(--warn); }
+#summary.good { color: var(--ok); }
+.info { color: var(--mute); font-size: .92rem; margin: 0 0 12px; }
+.resgrid { display: flex; flex-direction: column; gap: 12px; }
+.player { order: 0; }
+.col { order: 1; }
+/* 폰: 시각 고장이 있으면 영상을 화면 위에 붙여 둔다 (목록을 내려도 영상이 보이게) */
+.has-times .player { position: sticky; top: 0; z-index: 2; background: var(--bg); padding: 6px 0; }
+.has-times video { max-height: 28vh; }
+#result.tall .player { position: static; }
+video { width: 100%; max-height: 42vh; background: #000; border-radius: 10px; display: block; }
+.phint { display: none; color: var(--mute); font-size: .85rem; }
+.has-times .phint { display: block; margin: 6px 0 0; }
+.track { position: relative; height: 8px; background: var(--line); border-radius: 99px; margin-top: 6px; }
+.span { position: absolute; top: 0; bottom: 0; background: var(--warn); border-radius: 99px; }
+#spanText:empty { display: none; }
+@media (min-width: 900px) {
+  main { max-width: 1100px; }
+  .resgrid { display: grid; grid-template-columns: 1fr 1.1fr; align-items: start; gap: 20px; }
+  .player { order: 1; position: sticky; top: 12px; }
+  .col { order: 0; }
+  .has-times video { max-height: 60vh; }
+}
+
+/* 고칠 곳 카드: 흰 카드 + 왼쪽 주황 줄 + 눈에 띄는 시각 */
+.list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; }
+.list li { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; padding: 12px 14px;
+  background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--warn); border-radius: 10px; box-shadow: var(--shadow); }
+.list li.on { outline: 2px solid var(--accent); }
+#ignList li { border-left-color: var(--line); color: var(--mute); box-shadow: none; }
+.list .time { background: var(--warn-bg); color: var(--warn); border: 1px solid var(--warn-line); padding: 4px 10px;
+  font: 700 1rem var(--mono); min-width: 3.8em; }
+.list .text { flex: 1 1 12em; }
+.list .hint { display: block; color: var(--mute); font-size: .88rem; margin-top: 2px; }
+.list .ghost { font-size: .82rem; padding: 4px 10px; }
+
+/* 통과 항목: 초록 칩. 못 본 것·숨긴 것은 칩 모양 없이 글자만 */
+.passed { list-style: none; padding: 0; margin: 12px 0 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.passed li { background: var(--ok-bg); color: var(--ok); border-radius: 99px; padding: 3px 10px; font-size: .88rem; }
+.passed li.miss { background: none; color: var(--warn); padding-left: 0; }
+
+details { margin-top: 12px; }
+summary { cursor: pointer; color: var(--mute); padding: 4px 0; }
+.nums p { color: var(--mute); font-size: .88rem; margin: 4px 0; }
+.notes { color: var(--mute); font-size: .85rem; margin-top: 14px; }
+
+/* 지난 영상과 비교 */
+.cmp { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 12px 14px; margin: 14px 0 0; }
+.cmp h3 { font-size: 1rem; margin: 0 0 6px; }
+.cmp ul { margin: 0; padding-left: 0; list-style: none; display: flex; flex-direction: column; gap: 4px; }
+.cmp li::before { margin-right: 6px; }
+.cmp li.bad::before { content: "▼"; color: var(--warn); }
+.cmp li.good::before { content: "▲"; color: var(--ok); }
+.cmp li.info::before { content: "•"; color: var(--mute); }
+.cmpnote { color: var(--mute); font-size: .88rem; margin: 6px 0 0; }
+.cmpnote:empty { display: none; }
+.hist ol { padding-left: 1.2em; margin: 6px 0; color: var(--mute); font-size: .88rem; }
+.hist li.me { color: var(--ink); font-weight: 600; }
+.linkbtn { background: none; border: 0; padding: 4px 0 0; color: var(--accent); font-size: .88rem; }
+.feedback { font-size: .9rem; margin-top: 16px; color: var(--mute); }
+footer { color: var(--mute); font-size: .8rem; margin-top: 32px; border-top: 1px solid var(--line); padding-top: 12px; }
+.old { max-width: 760px; margin: 0 auto; padding: 12px 16px; color: var(--warn); font-weight: 600; }
+#result { margin-top: 8px; }
+#result.error .resgrid, #result.error #info { display: none; }
