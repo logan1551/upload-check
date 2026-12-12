@@ -1,97 +1,15 @@
-<!DOCTYPE html>
-<!-- 이 파일이 하는 일: "올리기 전 검수" 웹의 화면(뼈대)이다. 이 파일을 브라우저로 열면 바로 쓸 수 있다 (설치·빌드 없음). -->
-<!-- 영상을 끌어다 놓으면 mp4.js가 풀고, check.js가 고장을 찾고, app.js가 결과를 이 화면에 그린다. -->
-<!-- 영상은 이 컴퓨터(폰) 밖으로 나가지 않는다: 서버도, 업로드도, 계정도 없다. -->
+<!doctype html>
 <html lang="ko">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>올리기 전 검수</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta http-equiv="refresh" content="0; url=https://ollijeon.github.io/">
+<link rel="canonical" href="https://ollijeon.github.io/">
+<title>올리기 전 검수: 주소가 바뀌었습니다</title>
+<script>location.replace("https://ollijeon.github.io/");</script>
 </head>
 <body>
-  <p id="old" class="old" hidden>이 브라우저에서는 검사가 안 됩니다. 크롬·엣지·사파리 최신판으로 열어 주세요.</p>
-  <noscript><p class="old">자바스크립트가 꺼져 있어 검사할 수 없습니다.</p></noscript>
-  <main>
-    <header class="top"><div class="brand">올리기 전 <b>검수</b></div><span class="tag">무료 · 가입 없음</span></header>
-
-    <!-- 첫 화면: 한 장에 한 가지씩 넘어가는 소개 (intro.js). 검사를 시작하면 숨는다. -->
-    <section id="intro" class="intro" aria-roledescription="slides">
-      <div class="strip" id="slides">
-        <section class="slide">
-          <h1>올리기 전에,<br><span class="acc">한 번만 확인해요.</span></h1>
-          <p>내보낸 영상을 넣으면 놓친 곳을 찾아 드립니다.</p>
-        </section>
-        <section class="slide">
-          <div class="vis tl" aria-hidden="true">
-            <div class="flag" style="left:16%"><em>0:18</em><i></i></div>
-            <div class="flag" style="left:62%"><em>7:02</em><i></i></div>
-            <div class="row v"><span style="flex:12"></span><span class="gap" style="flex:1.4"></span><span style="flex:20"></span><span style="flex:14"></span><span style="flex:26"></span><span style="flex:18"></span></div>
-            <div class="row a"><span style="flex:58"></span><span class="gap" style="flex:3"></span><span style="flex:39"></span></div>
-          </div>
-          <h2>놓친 곳을<br><span class="acc">몇 분 몇 초</span>까지.</h2>
-          <p>검은 화면 · 끊긴 소리 · 멈춘 화면 · 작은 소리 · 화면 비율 · 화질 · 쇼츠 길이</p>
-        </section>
-        <section class="slide">
-          <div class="vis excard" aria-hidden="true"><b>0:18</b>검은 화면 3.4초<div>→ 그 시각 클립 사이 빈 틈 확인</div></div>
-          <h2>고칠 곳도<br><span class="acc">한 줄로.</span></h2>
-          <p>고치고 다시 넣으면 "2개 → 0개, 통과!"</p>
-        </section>
-        <section class="slide">
-          <svg class="vis dev" viewBox="0 0 120 80" aria-hidden="true"><rect x="22" y="10" width="76" height="48" rx="5" fill="none" stroke="currentColor" stroke-width="3"/><path d="M12 64h96" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M50 28l14 8-14 8z" fill="currentColor"/></svg>
-          <h2>영상은<br><span class="acc">이 기기 안에서만.</span></h2>
-          <p>업로드도 서버도 없습니다. 와이파이를 끄고 넣어 봐도 검사가 됩니다.</p>
-        </section>
-      </div>
-      <button class="nav prev" id="prev" type="button" aria-label="이전">‹</button>
-      <button class="nav next" id="next" type="button" aria-label="다음">›</button>
-      <div class="dots" id="dots"></div>
-    </section>
-
-    <label id="drop" class="drop">
-      <span class="again">다른 영상 검사하기</span>
-      <input id="file" type="file" accept="video/*,.mp4,.mov,.m4v">
-      <span class="big"><span class="pc">＋ 내 영상 넣기</span><span class="touch">＋ 내 영상 넣기</span></span>
-      <span class="small"><span class="pc">여기로 끌어다 놓아도 돼요 · </span>보통 1분 안에 끝나요</span>
-    </label>
-
-    <section id="progress" hidden>
-      <p id="pfile" class="info"></p>
-      <div class="bar"><div id="barfill"></div></div>
-      <p id="ptext">준비 중…</p>
-      <button id="cancel" type="button" class="ghost">그만하기</button>
-    </section>
-
-    <section id="result" hidden>
-      <h2 id="summary"></h2>
-      <p id="info" class="info"></p>
-      <div class="resgrid">
-        <div class="player"><video id="video" controls playsinline preload="metadata"></video><div id="track" class="track" hidden><div id="span" class="span"></div></div><p id="spanText" class="phint"></p><p class="phint">시각 버튼을 누르면 그 장면 조금 앞부터 재생됩니다.</p></div>
-        <div class="col">
-          <ol id="list" class="list"></ol>
-          <ul id="passed" class="passed"></ul>
-        <div id="cmp" class="cmp"><h3 id="cmpHead"></h3><ul id="cmpList"></ul><p id="cmpNote" class="cmpnote"></p><button id="histOpen" type="button" class="linkbtn">내 검사 기록 보기</button></div>
-          <details id="ign" hidden><summary id="ignSum"></summary><ol id="ignList" class="list"></ol></details>
-          <details id="nums" class="nums"><summary>자세한 숫자</summary><p id="numsText"></p></details>
-          <p id="notes" class="notes"></p>
-          <details id="hist" class="hist"><summary id="histSum">내 검사 기록</summary><ol id="histList"></ol>
-            <p class="cmpnote">기록은 이 기기의 브라우저에만 있습니다 (영상은 저장 안 함, 이름과 숫자만).</p>
-            <button id="histClear" type="button" class="ghost">기록 모두 지우기</button></details>
-        </div>
-      </div>
-      <p class="feedback">써 보셨으면 한 줄 남겨 주세요: <a href="https://github.com/logan1551/upload-check/issues/new" target="_blank" rel="noopener noreferrer">의견 남기기</a> (GitHub 페이지가 열립니다. 영상 정보는 자동으로 붙지 않으니 하고 싶은 말만 적어 주세요. GitHub 계정이 없으면 이 링크를 받은 곳에 댓글로 남겨 주셔도 됩니다.)</p>
-    </section>
-
-    <footer>
-      점수는 매기지 않습니다. 자막·컷·BGM 같은 취향과 저작권은 보지 않습니다.<br>
-      "무시"와 검사 기록은 이 기기에만 남습니다 (영상은 저장 안 함, 이름과 숫자만). 고쳐서 다시 내보낸 같은 영상은 "무시"를 이어받습니다.
-    </footer>
-  </main>
-  <script src="mp4.js"></script>
-  <script src="check.js"></script>
-  <script src="history.js"></script>
-  <script src="app.js"></script>
-  <script src="intro.js"></script>
-  <script>setTimeout(function () { if (!window.gumsuReady) document.getElementById('old').hidden = false; }, 1500);</script>
+<p>주소가 바뀌었습니다. <a href="https://ollijeon.github.io/">새 주소로 가기</a></p>
 </body>
 </html>
